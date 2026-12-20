@@ -22,7 +22,7 @@ def version():
 
 @app.get("/items")
 def list_items():
-    return list(ITEMS.values())
+    return list(ITEMS.values())[:1]
 
 
 @app.get("/items/{item_id}")
