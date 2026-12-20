@@ -18,7 +18,7 @@ WORKDIR /app
 # Bring over only the installed packages, not pip caches or build leftovers
 COPY --from=builder /opt/venv /opt/venv
 COPY app ./app
-USER appuser
+USER 10001
 # Version is set at build time, so /version shows what is deployed
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
