@@ -25,3 +25,10 @@ def test_get_item_found():
 def test_get_item_missing():
     r = client.get("/items/999")
     assert r.status_code == 404
+
+
+def test_metrics_endpoint():
+    client.get("/health")
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert "http_requests_total" in r.text

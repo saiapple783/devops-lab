@@ -3,8 +3,10 @@ kind: Service
 metadata:
   name: devops-lab
   namespace: lab
+  labels: { app: devops-lab }      # the ServiceMonitor selects this label
 spec:
-  selector: { app: devops-lab }     # must match the pod labels
+  selector: { app: devops-lab }
   ports:
-    - port: 80
+    - name: http                   # the ServiceMonitor scrapes this port by name
+      port: 80
       targetPort: 8000
