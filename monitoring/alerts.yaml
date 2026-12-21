@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: devops-lab-alerts
+  namespace: lab
+spec:
+  groups:
+    - name: devops-lab
+      rules:
+        - alert: DevopsLabHighErrorRate
+          expr: |
+            sum(rate(http_requests_total{job="devops-lab", status="5xx"}[1m]))
+            /
+            sum(rate(http_requests_total{job="devops-lab"}[1m])) > 0.2
+          for: 1m                       # short for the lab; 5m+ in production
+          labels:
+            severity: page
+          annotations:
+            summary: "devops-lab error rate above 20% for 1 minute"
+            runbook: "Check recent deploys, then kubectl -n lab logs for 5xx errors"
+        - alert: DevopsLabDown
+          expr: up{job="devops-lab"} == 0
+          for: 1m
+          labels:
+            severity: page
+          annotations:
+            summary: "Prometheus cannot scrape devops-lab"
